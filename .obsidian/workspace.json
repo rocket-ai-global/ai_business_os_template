@@ -11,10 +11,17 @@
             "id": "c9618d6b1eec6c4b",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
+              "type": "canvas",
+              "state": {
+                "file": "00. Business Context/Business Model Canvas.canvas",
+                "viewState": {
+                  "x": 1471.930440097605,
+                  "y": 377.12050167983415,
+                  "zoom": -0.13734130859374977
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "Business Model Canvas"
             }
           }
         ]
@@ -29,7 +36,7 @@
       {
         "id": "ce24b7efcb5d2922",
         "type": "tabs",
-        "dimension": 46.78456591639871,
+        "dimension": 46.77222898903776,
         "children": [
           {
             "id": "08f850d44849a9f8",
@@ -38,7 +45,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "Files"
@@ -50,7 +59,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "tag:#ai-hub",
+                "query": "excalidraw",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -76,7 +85,7 @@
       {
         "id": "7ad02a0e9e379d67",
         "type": "tabs",
-        "dimension": 20.90032154340836,
+        "dimension": 28.867235079171742,
         "children": [
           {
             "id": "0860d2a24a06decc",
@@ -103,7 +112,7 @@
       {
         "id": "79abf6dc54705d48",
         "type": "tabs",
-        "dimension": 32.31511254019293,
+        "dimension": 24.3605359317905,
         "children": [
           {
             "id": "c508968003dd2261",
@@ -119,7 +128,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 315
+    "width": 499
   },
   "right": {
     "id": "ab3fe6a04aa7fa3c",
@@ -285,8 +294,8 @@
             "state": {
               "type": "calendar",
               "state": {},
-              "icon": "calendar-with-checkmark",
-              "title": "Calendar"
+              "icon": "lucide-ghost",
+              "title": "calendar"
             }
           }
         ]
@@ -314,8 +323,18 @@
       "periodic-notes:Open today": false
     }
   },
-  "active": "08f850d44849a9f8",
+  "active": "c9618d6b1eec6c4b",
   "lastOpenFiles": [
+    "28 Day AI Marketing OS/1. Giáo Án 28 Ngày/Tuần 4 — AI Operating System/Ngày 27 — Tích Hợp Hệ Điều Hành (OS Integration).md",
+    "28 Day AI Marketing OS/1. Giáo Án 28 Ngày/Tuần 3 — AI Sales Engine/Ngày 16 — AI Chatbot & Tư Vấn 24-7.md",
+    "5. Toolbox/Excalidraw/Drawing 2026-07-22 11.26.02.excalidraw.md",
+    "28 Day AI Marketing OS/3. Bộ Template Chuyển Giao/Danh Mục Template Chuyển Giao.md",
+    "28 Day AI Marketing OS/4. Tài Liệu Gốc/aios agent.png",
+    "Clippings/Most Valuable Skill of 2026 Managing AI Agents.md",
+    "Clippings",
+    "5. Toolbox/Excalidraw",
+    "5. Toolbox",
+    "28 Day AI Marketing OS/4. Tài Liệu Gốc/28 day AI Marketing & Sale AIOS.jpg",
     "00. Business Context/Sản Phẩm & Dịch Vụ/_MOC Sản Phẩm & Dịch Vụ.md",
     "00. Business Context/Brand Voice — Giọng Thương Hiệu.md",
     "00. Business Context/Business Model Canvas — [Tên Doanh Nghiệp].md",
@@ -343,17 +362,9 @@
     "03. Areas/Analytics & Reporting/Chăm Sóc Khách Hàng/_MOC Chăm Sóc Khách Hàng (Chat).md",
     "03. Areas/Analytics & Reporting/Chăm Sóc Khách Hàng",
     "03. Areas/Analytics & Reporting/Hiệu Suất Content/[Mẫu] Hiệu Suất Content Tháng 7-2026.md",
-    "03. Areas/Analytics & Reporting/Hiệu Suất Content/_MOC Hiệu Suất Content.md",
     "03. Areas/Analytics & Reporting/Hiệu Suất Content",
-    "03. Areas/Analytics & Reporting/Hiệu Quả Quảng Cáo/[Mẫu] Báo Cáo Quảng Cáo — [Chiến dịch] Tháng 7-2026.md",
-    "03. Areas/Analytics & Reporting/Hiệu Quả Quảng Cáo/_MOC Hiệu Quả Quảng Cáo.md",
-    "03. Areas/Analytics & Reporting/Hiệu Quả Quảng Cáo",
-    "03. Areas/Analytics & Reporting/Hiệu Quả Traffic Mạng Xã Hội/[Mẫu] Traffic MXH Tuần 27-2026.md",
-    "03. Areas/Analytics & Reporting/Hiệu Quả Traffic Mạng Xã Hội/_MOC Hiệu Quả Traffic Mạng Xã Hội.md",
-    "03. Areas/Analytics & Reporting/Hiệu Quả Traffic Mạng Xã Hội",
     "01. Projects/[Test] An Nhiên Spa/Business Model Canvas.canvas",
     "04. Resources/Market & Competitor Research/Nghiên Cứu Thị Trường/[Ví dụ] Niche AI Tools Freelancer VN.canvas",
-    "04. Resources/Market & Competitor Research/Nghiên Cứu Thị Trường",
     "05. Archive/[Test] An Nhiên Spa/Business Model Canvas.canvas",
     "04. Archive/[Test] An Nhiên Spa/Business Model Canvas.canvas",
     "4. Mint/Active/AI-HUB/AI-HUB Phương Pháp Luận.canvas",
@@ -366,8 +377,6 @@
     "2. Mine/Literature Notes/2. Visual Thinking PKM Zolts - Original/Visual Thinking Workshop/05 Excalidraw/Scripts/Downloaded/Text Manipulation/Scribble Helper.svg",
     "2. Mine/Literature Notes/2. Visual Thinking PKM Zolts - Original/Visual Thinking Workshop/05 Excalidraw/Scripts/Downloaded/Text Manipulation/Convert selected text elements to sticky notes.svg",
     "2. Mine/Literature Notes/2. Visual Thinking PKM Zolts - Original/Visual Thinking Workshop/05 Excalidraw/Scripts/Downloaded/Manipulate shapes/Split Ellipse.svg",
-    "2. Mine/Literature Notes/2. Visual Thinking PKM Zolts - Original/Visual Thinking Workshop/05 Excalidraw/Scripts/Downloaded/Manipulate shapes/Set Dimensions.svg",
-    "2. Mine/Literature Notes/2. Visual Thinking PKM Zolts - Original/Visual Thinking Workshop/05 Excalidraw/Scripts/Downloaded/Manipulate shapes/Select Similar Elements.svg",
     "2. Mine/Literature Notes/2. Visual Thinking PKM Zolts - Original/Visual Thinking Workshop/01 BoaPs/Emergence/Canvas - Emergence.canvas",
     "2. Mine/Literature Notes/2. Visual Thinking PKM Zolts - Original/Visual Thinking Workshop 2/01 BoaPs/Emergence/Canvas - Emergence.canvas",
     "5. Toolbox/2. Visual Thinking PKM Zolts - Original/Visual Thinking Workshop/01 BoaPs/Emergence/Canvas - Emergence.canvas",
