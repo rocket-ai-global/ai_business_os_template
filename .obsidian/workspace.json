@@ -11,17 +11,10 @@
             "id": "c9618d6b1eec6c4b",
             "type": "leaf",
             "state": {
-              "type": "canvas",
-              "state": {
-                "file": "00. Business Context/Business Model Canvas.canvas",
-                "viewState": {
-                  "x": 1471.930440097605,
-                  "y": 377.12050167983415,
-                  "zoom": -0.13734130859374977
-                }
-              },
-              "icon": "lucide-layout-dashboard",
-              "title": "Business Model Canvas"
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
             }
           }
         ]
