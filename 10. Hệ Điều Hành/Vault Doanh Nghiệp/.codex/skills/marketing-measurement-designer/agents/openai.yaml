@@ -1,0 +1,4 @@
+interface:
+  display_name: "marketing-measurement-designer"
+  short_description: "Vận hành Fullstack Marketing có hệ thống"
+  default_prompt: "Use @marketing-measurement-designer to solve this marketing task."
