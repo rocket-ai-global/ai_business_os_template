@@ -5,6 +5,9 @@ created: 2026-07-06
 
 # Vault SME — Hướng Dẫn Kiến Trúc
 
+> [!tip] Mới dùng vault lần đầu?
+> Đọc [[Hướng Dẫn Toàn Tập — Dành Cho Học Viên]] trước — bản đó giải thích từng thư mục, toàn bộ 111 skill, pipeline landing page và lộ trình ngày 1 / tuần 1 / tháng 1. File này chỉ tập trung vào **lý do kiến trúc**.
+
 > Kiến trúc này ghép **PARA** (Projects, Areas, Resources, Archive — tổ chức theo tính hành động/actionability) với **AI Brain** của Dan Martell (lớp quan hệ thực thể — entity layer: People, Companies, Meetings, Decisions), cộng thêm một lớp **Business Context** riêng ở gốc. Mục tiêu tổng thể: sắp xếp toàn bộ dữ liệu doanh nghiệp thành cấu trúc mà AI agent (Hermes agent, coding agent...) đọc hiểu được ngay, để vận hành Sale & Marketing cho 1 doanh nghiệp SME — AI hiểu đúng ngữ cảnh (công ty là ai, ai là khách, quyết định gì đã chốt) thay vì chỉ biết việc gì đang làm. Xem thêm mục "Mục tiêu tổng thể" trong [[CLAUDE]].
 
 ## Vì sao ghép 2 mô hình

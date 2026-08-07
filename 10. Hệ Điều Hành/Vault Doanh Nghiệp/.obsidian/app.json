@@ -5,7 +5,8 @@
   "alwaysUpdateLinks": true,
   "readableLineLength": false,
   "userIgnoreFilters": [
-    "ai-nexus-landing/"
+    "ai-nexus-landing/",
+    "output/"
   ],
   "showUnsupportedFiles": true
 }

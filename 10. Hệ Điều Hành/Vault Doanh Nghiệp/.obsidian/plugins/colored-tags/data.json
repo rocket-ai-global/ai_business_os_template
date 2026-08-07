@@ -10,7 +10,13 @@
     "highTextContrast": false
   },
   "knownTags": {
-    "guide": 253
+    "business-model": 254,
+    "customer-segment": 259,
+    "guide": 253,
+    "identity": 255,
+    "moc": 256,
+    "review": 257,
+    "value-proposition": 258
   },
   "tagColors": {},
   "_version": 4

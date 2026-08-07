@@ -24,6 +24,7 @@ Ngoại lệ duy nhất được giữ nguyên tiếng Anh:
 - Thuật ngữ đã thành chuẩn không có từ Việt tương đương gọn hơn: `SEO`, `ROAS`, `CPM`, `CTR`, `CTA`, `landing page`, `email`, `webinar`, `pipeline`.
 - Mã skill (`/blog-post`), tên trường frontmatter (`tags`, `type`), tên file cấu hình.
 - Đoạn mã, tên hàm, URL, mã màu.
+- **Mọi thứ bên trong `output/`** — xem mục 8. Đây là mã nguồn thật, không phải note: tên biến, tên hàm, tên file `.tsx`/`.ts`, tên bảng và cột database, biến môi trường, thông điệp commit đều giữ tiếng Anh. **Nhưng chữ khách hàng đọc được thì vẫn phải tiếng Việt** — copy trên trang, nội dung email tự động, thông báo lỗi hiện cho người dùng, tin nhắn Telegram.
 
 Viết cho **chủ doanh nghiệp Việt Nam**: câu ngắn, không dịch máy, không sính chữ. Nếu buộc dùng thuật ngữ tiếng Anh lần đầu, mở ngoặc giải thích một lần rồi thôi.
 
@@ -70,6 +71,23 @@ Hệ thống **không có con số thời gian cố định nào**. Mọi ngư�
 
 Nếu `Hồ Sơ Mô Hình Kinh Doanh.md` chưa được điền, **hỏi người dùng chu kỳ bán trước khi đưa ra bất kỳ ngưỡng nào**. Đừng mặc định 14 ngày.
 
+## 2c. Mọi chữ khách đọc được đều phải qua Brand Voice
+
+**Trước khi viết bất kỳ câu nào khách hàng sẽ đọc, đọc `00. Business Context/Brand Voice — Giọng Thương Hiệu.md` trước.** Quy tắc này áp cho toàn bộ skill, kể cả skill không tự nhắc tới nó.
+
+Áp dụng khi viết: bài đăng, caption, blog, quảng cáo, email, tin nhắn Zalo và inbox, kịch bản gọi điện, kịch bản video, copy landing page, câu trả lời của chatbot, thông báo lỗi hiện cho người dùng, tin Telegram.
+
+Đọc tối thiểu **mục 0 — Tra nhanh 30 giây** (xưng hô · 4 thuộc tính · từ nên dùng · từ cấm · độ dài câu). Viết dài hoặc viết cho một kênh cụ thể thì đọc thêm mục 4, 5, 6 và mục 8 để lấy câu mẫu.
+
+| Tình huống | Làm gì |
+|---|---|
+| File Brand Voice đã có | Đọc trước, viết theo. **Không tự chế giọng khác.** |
+| File chưa có | Báo người dùng đang thiếu giọng thương hiệu, đề nghị chạy `/brand-voice-guide`. Nếu họ muốn viết ngay, viết — nhưng nói rõ đây là giọng tạm và sẽ phải sửa lại sau. |
+| Skill gốc có mẫu câu tiếng Anh | Bỏ mẫu đó. Giọng trong Brand Voice thắng mọi mẫu có sẵn trong skill. |
+| Giọng trong file đá với yêu cầu người dùng lần này | Hỏi lại. Đừng tự chọn bên nào. |
+
+> **Sửa giọng thì sửa ở một chỗ.** Thấy câu chữ không đúng chất thương hiệu thì sửa `Brand Voice — Giọng Thương Hiệu.md`, đừng sửa từng bài. Sửa từng bài là cách hệ thống mất tính nhất quán sau ba tháng.
+
 ## 3. Ghi kết quả vào đâu
 
 Đọc ở `00. Business Context/`. **Ghi** vào đúng chỗ dưới đây — không đổ hết vào `01. Inbox/`.
@@ -90,6 +108,8 @@ Nếu `Hồ Sơ Mô Hình Kinh Doanh.md` chưa được điền, **hỏi ngườ
 | Chứng thực, review, case study | `04. Resources/Feedback & Chứng Thực/` |
 | Nhật ký cá nhân CEO | `Nhật Ký CEO/` |
 | Nhật ký công việc hằng ngày | `Daily/` |
+| **Mã nguồn landing page, offer.html, báo cáo ngách** | `output/<slug>/` — **mã, không phải note.** Xem mục 8 |
+| Tài liệu kỹ thuật landing page & thanh toán | `04. Resources/Landing Page & Thanh Toán/` |
 | Việc đã đóng | `05. Archive/` — chuyển vào, **không xoá** |
 
 ## 3b. Ghi nhanh — dùng skill thay vì gõ tay bốn chỗ
@@ -119,14 +139,144 @@ Ma sát ghi chép là nguyên nhân số một khiến hệ thống chết. Luô
 
 ## 6. Skill
 
-34 skill cốt lõi đã bật sẵn trong `.claude/skills/`. Gọi bằng `/tên-skill`, hoặc chỉ cần mô tả việc muốn làm bằng tiếng Việt — Claude tự nhận skill phù hợp.
+**Đang bật 111 skill** trong `.claude/skills/`, chia hai nhóm:
+
+- **97 skill tư vấn & vận hành** — sinh ra note trong vault (chiến lược, content, bán hàng, đo lường).
+- **14 skill làm landing page** — sinh ra **mã nguồn** trong `output/`. Xem mục 8.
+
+Gọi bằng `/tên-skill`, hoặc chỉ cần mô tả việc muốn làm bằng tiếng Việt — Claude tự nhận skill phù hợp.
 
 Không chắc dùng skill nào? Gọi `/fullstack-marketing-operator` — skill này điều phối và chỉ đường sang skill đúng.
 
-**Còn 218 skill khác** nằm trong thư viện tại `30. Thư Viện Skill/_Kho Skill/`. Muốn bật thêm: copy thư mục skill đó vào `.claude/skills/` rồi khởi động lại Claude. Tra skill bằng tiếng Việt: mở `30. Thư Viện Skill/00 — Bảng Tra Toàn Bộ Skill.md`.
+> [!warning] 111 skill là vượt ngưỡng khuyến nghị
+> Mỗi skill bật lên đều chiếm bộ nhớ ngữ cảnh của Claude. Ngưỡng lành mạnh là **dưới 60**. Ở mức 111, Claude vẫn chạy nhưng chọn skill kém chính xác hơn và tốn ngữ cảnh hơn.
+>
+> **Cách gỡ khi thấy chậm:** tạo thư mục `30. Thư Viện Skill/_Kho Skill/`, chuyển các skill ít dùng sang đó, chỉ giữ lại trong `.claude/skills/` những skill của giai đoạn đang làm. Ví dụ khi tập trung làm landing page thì tắt bớt nhóm `ads-*`, `marketing-*`, `lesson-plan`, `course-outline`, `workshop-builder`.
+>
+> Lưu ý: thư mục `30. Thư Viện Skill/` **hiện chưa tồn tại** trong vault này, nên câu "còn 218 skill khác trong thư viện" ở các bản CLAUDE.md cũ là không đúng với thực tế hiện tại.
 
-> Đừng bật quá nhiều skill cùng lúc. Mỗi skill bật lên đều chiếm bộ nhớ ngữ cảnh của Claude — bật 100+ skill sẽ làm Claude chậm và kém chính xác. Giữ dưới 60 skill hoạt động.
+### 6b. Chọn skill khi có hai skill chồng chức năng
+
+Sau khi nhập nhóm skill landing page, có vài cặp trùng vai. Chọn theo bảng này, đừng chạy cả hai:
+
+| Việc cần làm | Dùng | Không dùng |
+|---|---|---|
+| Nghiên cứu ngách để **quyết định có làm sản phẩm không** | `/nghien-cuu-thi-truong` (bản Việt, có điểm ngách 100 và khuyến nghị làm/không làm) | `/market-research` |
+| Nghiên cứu ngách để **lấy đầu vào cho pipeline landing page** | `/market-research` (sinh `output/<slug>/01-niche-research.html` mà các skill sau đọc được) | `/nghien-cuu-thi-truong` |
+| Đóng gói offer để **bán trên landing page** | `/biz-offer-alex-hormozi` (sinh `offer.json` — bắt buộc cho `/ui-ux-pro-max`) | `/thiet-ke-offer` |
+| Đóng gói offer để **báo giá, bán qua tư vấn** | `/thiet-ke-offer` | `/biz-offer-alex-hormozi` |
+| Dựng trang bán hàng **chạy được, có thanh toán** | `/ui-ux-pro-max` | `/landing-page-copy`, `/sales-page` |
+| Viết copy cho trang **người khác sẽ dựng** (hoặc trang trên Ladipage/Wix) | `/landing-page-copy` hoặc `/sales-page` | `/ui-ux-pro-max` |
+
+**Hai skill đã ngừng dùng:** `/biz-sales-page-layout` và `/biz-sales-page-copy` (deprecated 2026-05-14). **Không kích hoạt chúng bằng từ khoá cũ** như "tạo sales page", "tạo landing page bán hàng", "viết copy sales page" — route sang `/ui-ux-pro-max`. Chỉ dùng khi người dùng gọi đích danh tên skill, hoặc khi cần một bản wireframe markdown để duyệt trước khi viết code.
 
 ## 7. Nếu skill yêu cầu file không tồn tại
 
 Vài skill nhập từ thư viện nước ngoài sẽ tìm file kiểu `.agents/product-marketing.md`. Vault này **không dùng đường dẫn đó**. Khi gặp, đọc thay bằng `00. Business Context/Chân Dung Doanh Nghiệp.md` + `Business Model Canvas — [Tên].md` và coi là tương đương. Đừng hỏi lại người dùng thông tin đã có sẵn trong đó.
+
+---
+
+## 8. Pipeline làm landing page — nhóm skill sinh ra MÃ NGUỒN
+
+Đây là ngoại lệ lớn nhất của vault. 14 skill dưới đây **không viết note** — chúng dựng một website Next.js chạy được, có thanh toán, có email, có dashboard. Vault vẫn là nơi ra quyết định; `output/` là nơi mã chạy.
+
+### 8a. Thứ tự chạy — thứ tự có ý nghĩa, đừng nhảy bước
+
+```
+/market-research
+   ↓  01-niche-research.html + .json
+/biz-offer-alex-hormozi
+   ↓  offer.json + conversion-copy.md + 02-offer.html
+/ui-ux-pro-max                    ← dựng Next.js vào output/<slug>/landing-page/
+   ↓
+/biz-setup-sepay-payment          ← thanh toán VietQR + lib/leads-supabase.ts
+   ↓
+/biz-email-setup                  ← email tự động qua SMTP
+   ↓
+/biz-telegram-payment-notify      ← báo Telegram khi có đơn
+   ↓
+/biz-nextjs-chatbot-openrouter    ← chatbot tư vấn góc màn hình
+   ↓
+/biz-deploy-vercel                ← lên sóng
+   ↓
+/biz-admin-leads-dashboard        ← trang /admin xem lead, gửi email hàng loạt
+```
+
+**Mỗi skill đọc đầu ra của skill trước** (`offer.json`, `lib/leads-supabase.ts`…). Chạy `/biz-email-setup` trước `/biz-setup-sepay-payment` sẽ không có chỗ để gắn.
+
+**Ba skill nâng cấp, chạy sau khi pipeline lõi đã xong:**
+
+| Skill | Làm gì | Điều kiện |
+|---|---|---|
+| `/biz-affiliate-system` | Hệ thống tiếp thị liên kết: link `?aff=CODE`, cookie 30 ngày, hoa hồng theo bậc, portal cho đối tác | Cần Sepay + Supabase đã chạy |
+| `/biz-admin-google-auth` | Đổi `/admin` từ popup mật khẩu sang đăng nhập Google + danh sách cho phép | Cần `/biz-admin-leads-dashboard` đã chạy |
+| `/biz-i18n-landing-page` | Thêm nút chuyển ngôn ngữ, đa ngôn ngữ không đổi URL | Cần trang đã build xong |
+
+### 8b. Nối pipeline này với phần còn lại của vault
+
+Đây là chỗ dễ hỏng nhất: chạy pipeline xong rồi **quên ghi tri thức ngược vào vault**, để mọi thứ nằm chết trong `output/`.
+
+**Trước khi chạy — đọc từ vault:**
+
+| Skill | Phải đọc trước |
+|---|---|
+| `/market-research` | `00. Business Context/Hồ Sơ Mô Hình Kinh Doanh.md` + `MHKD/Phân Khúc Khách Hàng/PK*.md` |
+| `/biz-offer-alex-hormozi` | `MHKD/Giá Trị Cốt Lõi/GT*.md` + `Sản Phẩm & Dịch Vụ/` (giá hiện tại) + `Business Model Canvas — [Tên].md` |
+| `/ui-ux-pro-max` | `Brand Voice — Giọng Thương Hiệu.md` — **màu, font, giọng chữ phải khớp thương hiệu**, không lấy mặc định của skill |
+| `/biz-email-setup`, `/biz-nextjs-chatbot-openrouter` | `Brand Voice` + `AI-Sale-Assistant.md` (AI được tự trả lời gì, không được hứa gì) |
+
+**Sau khi chạy — ghi ngược vào vault:**
+
+| Kết quả | Ghi vào |
+|---|---|
+| Kết luận nghiên cứu ngách, điểm ngách, quyết định làm/không làm | `04. Resources/Market & Competitor Research/` |
+| Offer đã chốt: giá, bonus, bảo hành, khan hiếm | `00. Business Context/Sản Phẩm & Dịch Vụ/[Tên gói].md` |
+| **Quyết định giá bán** | `Decisions/` — **hỏi chủ doanh nghiệp xác nhận trước**, theo nguyên tắc 5 mục 5 |
+| URL trang đã lên sóng, ngày lên, phiên bản | `03. Areas/Marketing Channels/` |
+| Lead thu được, tỷ lệ chuyển đổi | `03. Areas/Sales Pipeline & CRM/` + `03. Areas/Analytics & Reporting/` |
+| Chiến dịch có deadline gắn với trang này | `02. Projects/[YYYY-MM] [Tên chiến dịch].md` |
+
+> Trang đã lên sóng mà không có note nào trong vault trỏ tới nó là một note mồ côi ngược — vi phạm nguyên tắc 1 mục 5.
+
+### 8c. Quy ước bắt buộc khi sinh mã
+
+- **Chữ khách đọc được: tiếng Việt, xưng "anh/chị".** Copy trang, email, thông báo lỗi, tin Telegram. Tên biến và tên hàm giữ tiếng Anh.
+- **Giá lẻ theo kiểu VND:** `499.000đ`, `999.000đ` — không dùng USD, không dùng số tròn.
+- **Regex số điện thoại là `^(0|\+84)[0-9]{9}$`** — dùng ở cả client lẫn server. **Không được nới lỏng.**
+- **Form đúng ba trường:** họ tên, SĐT, email. Thêm trường phải có lý do rõ ràng.
+- **Skill đề xuất, người dùng chọn.** Mỗi giai đoạn kết thúc bằng việc người dùng xác nhận. Skill không được tự chốt bonus, bảo hành hay giá.
+- **Không emoji trong mã và trong commit** trừ khi người dùng yêu cầu. Emoji trong đối thoại thì được.
+- Khi sửa một skill, trường `description` trong frontmatter là thứ quyết định khi nào skill kích hoạt — **giữ nguyên danh sách từ khoá USE-WHEN**.
+
+### 8d. Chạy mã
+
+```bash
+cd output/<slug>/landing-page
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # cổng kiểm tra duy nhất — không có test, không có lint
+```
+
+**Không bao giờ chạy `npm install` ở gốc vault** — không có `package.json` ở đó, và `node_modules` rơi vào gốc vault sẽ làm Obsidian đơ.
+
+`output/` đã được chặn khỏi Obsidian (`.obsidian/app.json` → `userIgnoreFilters`) và khỏi git (`.gitignore`). **Đừng gỡ hai dòng đó.**
+
+### 8e. Dịch vụ bên ngoài
+
+| Dịch vụ | Vai trò | Lưu ý |
+|---|---|---|
+| **Supabase** | Lưu lead và đơn hàng (4 bảng: `leads`, `phone_index`, `order_counter`, `webhook_dedup`) | Dùng `list_tables` / `get_advisors` trước khi đổi cấu trúc; ưu tiên `apply_migration` hơn `execute_sql` |
+| **Sepay** | Sinh mã VietQR và bắn webhook khi khách chuyển khoản | URL webhook cấu hình trên trang quản trị Sepay, **không nằm trong mã** |
+| **Vercel** | Nơi trang chạy thật | `.vercel/` đã gitignore |
+| **OpenRouter** | Mô hình cho chatbot | Khoá trong `.env.local`, không commit |
+| **SMTP** | Gửi email tự động (Gmail, Resend, SendGrid, Brevo…) | Người dùng chọn nhà cung cấp ở bước `/biz-email-setup` |
+
+> Kết nối Supabase hiện đang ở **cấp phiên làm việc** (connector claude.ai), không phải `.mcp.json` cấp dự án. Nếu cần cố định vào một dự án Supabase riêng, tạo `.mcp.json` ở gốc vault và ghi rõ project ref.
+
+### 8f. Tài liệu kỹ thuật
+
+Ba sơ đồ thuật toán nằm ở [[_MOC Landing Page & Thanh Toán]] trong `04. Resources/Landing Page & Thanh Toán/`:
+
+- **Landing Page & Supabase** — toàn bộ luồng thanh toán và webhook, vòng đời trường `status` (`pending` 7 ngày → `paid` 90 ngày → `expired` tự dọn bằng pg_cron). Đọc trước khi sửa bất cứ thứ gì liên quan đơn hàng.
+- **Hệ thống affiliate** — cách gán đơn theo last-touch và cách tính hoa hồng.
+- **Cấp license sản phẩm số** — ví dụ đầy đủ một hệ thống cấp mã bản quyền.

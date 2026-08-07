@@ -1,19 +1,62 @@
 ---
 type: business-context
-trang-thai: chua-dien
-cap-nhat: YYYY-MM-DD
+trang-thai: da-dien-tam
+cap-nhat: 2026-08-07
 # --- 6 THAM SỐ ĐIỀU KHIỂN — mọi skill đọc từ đây ---
-loai-san-pham:        # so | dich-vu | vat-ly | hon-hop
-chu-ky-ban-ngay:      # số ngày trung bình từ chạm đầu tới thanh toán
-nguoi-mua-la-nguoi-dung:  # co | khong
-mua-vu:               # deu | co-mua
-thang-cao-diem:       # ví dụ: [5,6,7,8,12]
-so-huu-diem-cham:     # co | ban-tren-san | hon-hop
-mo-hinh-mua-lai:      # khong | lien-tuc | theo-ky
-chu-ky-tieu-dung-ngay:  # chỉ điền nếu mô hình mua lại = theo-ky
+loai-san-pham: hon-hop        # dịch vụ triển khai + sản phẩm số thuê bao, mỗi loại > 25% doanh thu
+chu-ky-ban-ngay: 45           # ⚠️ GIẢ ĐỊNH — lấy theo PK1, chưa đo thật
+nguoi-mua-la-nguoi-dung: khong  # chủ DN trả tiền, nhân viên sale/CSKH mới là người dùng hằng ngày
+mua-vu: deu                   # B2B, nhu cầu tương đối đều cả năm
+thang-cao-diem:               # để trống vì mua-vu = deu
+so-huu-diem-cham: co          # bán qua tư vấn, ký hợp đồng trực tiếp, giữ đủ dữ liệu khách
+mo-hinh-mua-lai: lien-tuc     # thuê bao hằng tháng, khách ngừng được bất cứ lúc nào
+chu-ky-tieu-dung-ngay:        # để trống vì mô hình mua lại = lien-tuc
 ---
 
 # Hồ Sơ Mô Hình Kinh Doanh
+
+> [!warning] Trạng thái: `da-dien-tam` — điền bởi AI, chưa được chủ doanh nghiệp xác nhận
+> Sáu tham số trên do AI suy ra từ mô hình kinh doanh Rocket Agent (xem [[Business Model Canvas — Rocket Agent]]), **chưa có dữ liệu vận hành thật**. Tham số rủi ro nhất là `chu-ky-ban-ngay: 45` — nó điều khiển mọi ngưỡng thời gian của toàn hệ thống. Đo lại sau 5–10 khách đầu tiên rồi đổi `trang-thai` thành `da-dien`.
+
+---
+
+## Sáu tham số của Rocket Agent — vì sao chọn như vậy
+
+| # | Tham số | Giá trị | Lý do |
+|---|---|---|---|
+| 1 | `loai-san-pham` | **`hon-hop`** | Doanh thu đến từ hai nguồn đều trên 25%: **dịch vụ** triển khai và số hoá quy trình (phí một lần 15–80 triệu đ, dự án 100 triệu – 1 tỷ đ), và **sản phẩm số** thuê bao hằng tháng. Hệ quả: cả Bước 08 (bán hàng) lẫn Bước 05–06 (phễu, nội dung) đều phải làm kỹ, không được lướt bước nào. |
+| 2 | `chu-ky-ban-ngay` | **45** ⚠️ | Lấy theo [[PK1 — SME Có Đội Bán Hàng & CSKH]] — phân khúc chủ lực. PK2 chỉ 3–10 ngày, PK3 tới 90–150 ngày, nhưng tham số này phải theo phân khúc đóng góp doanh thu chính. Đường đi giả định: thấy nội dung → buổi soi quy trình → đề xuất → im lặng 2–3 tuần → ký. |
+| 3 | `nguoi-mua-la-nguoi-dung` | **`khong`** | **Tham số quan trọng nhất bị bỏ sót nếu điền vội.** Chủ doanh nghiệp ký hợp đồng, nhưng trưởng nhóm sale và nhân viên CSKH mới là người phải dùng agent hằng ngày — và họ có lý do hợp lý để muốn nó thất bại (sợ bị thay thế). Hệ quả: `/customer-persona` chạy chế độ **hai lớp** và phải dựng phần **cầu nối** — nhân viên nói câu gì thì chủ quyết mua hoặc dừng. |
+| 4 | `mua-vu` | **`deu`** | Nhu cầu tự động hoá không theo mùa. Có hai nhịp nhẹ cần biết nhưng **chưa đủ mạnh để bật `co-mua`**: chậm quanh Tết Nguyên đán (2–3 tuần), và nhích lên cuối năm khi doanh nghiệp duyệt ngân sách năm sau. Ghi vào lịch vận hành, đừng biến thành tham số. |
+| 5 | `so-huu-diem-cham` | **`co`** | Giao dịch xảy ra trên kênh Rocket Agent kiểm soát: sale tư vấn, hợp đồng ký trực tiếp, thanh toán chuyển khoản. Sau khi bán, Rocket Agent có đủ tên, số điện thoại, email của khách. Hệ quả: dựng phễu cổ điển — nội dung → landing → thu thông tin → nuôi dưỡng → buổi soi quy trình → chốt. |
+| 6 | `mo-hinh-mua-lai` | **`lien-tuc`** | Thuê bao hằng tháng, khách ngừng được bất cứ lúc nào, không có điểm tái quyết định cố định. Hệ quả: Bước 10 chạy `/churn-prevention-playbook` — chấm điểm sức khoẻ khách và can thiệp liên tục, **không** chạy chiến dịch dồn vào cửa sổ gia hạn. Chỉ báo rời bỏ sớm cần theo dõi: lượng hội thoại tụt, khách ngừng cập nhật kho tri thức, người phụ trách bên khách nghỉ việc. |
+
+## Các ngưỡng hệ thống tự tính ra từ chu kỳ bán 45 ngày
+
+| Việc | Công thức | **Ngưỡng của Rocket Agent** |
+|---|---|---|
+| Giữ lead tối đa trước khi trả về nhóm chung | 1,5 × chu kỳ bán | **68 ngày** |
+| Thời hạn chạm lead nóng | 4 giờ nếu chu kỳ ≥ 30 ngày | **trong 4 giờ** |
+| Nhắc lại sau khi gửi đề xuất | 5% · 15% · 30% chu kỳ bán | **ngày 2 · ngày 7 · ngày 14** |
+| Nhịp đọc số | 30–90 ngày → hai tuần | **hai tuần một lần** |
+
+> [!question] Một điểm nên cân nhắc lại
+> Ngưỡng **chạm lead nóng trong 4 giờ** có thể mâu thuẫn với chính thông điệp bán hàng của Rocket Agent — công ty đang bán "trả lời trong 30 giây" mà lại để lead của mình chờ 4 tiếng.
+>
+> **Cách xử lý đúng là không sửa riêng ngưỡng này**, mà xem lại `chu-ky-ban-ngay`. Nếu thực tế đo được là dưới 30 ngày, hệ thống sẽ tự đổi sang ngưỡng 15 phút và mọi ngưỡng khác cũng dịch theo. Sửa lẻ từng ngưỡng sẽ làm hỏng tính nhất quán của toàn hệ thống.
+>
+> Ngoài ra, agent của chính Rocket Agent nên trả lời tự động ngay lập tức — 4 giờ là hạn cho **người** liên hệ lại, không phải hạn cho lần chạm đầu tiên.
+
+## 🔗 Kết nối với
+
+- [[Business Model Canvas — Rocket Agent]] — 9 ô mô hình kinh doanh
+- [[_MHKD Rocket Agent — Tổng Quan]] — chi tiết từng phân khúc và giá trị cốt lõi
+- [[Đánh Giá Mô Hình Kinh Doanh — Rocket Agent]] — mâu thuẫn và rủi ro cần sửa
+- [[_MOC 00. Business Context]]
+
+---
+
+## Hướng dẫn gốc về sáu tham số
 
 > [!important] File này điều khiển toàn bộ hệ thống
 > Sáu tham số trong phần đầu file quyết định **mọi khuyến nghị** mà AI đưa ra sau này: giữ lead bao lâu, đọc số theo nhịp nào, chân dung khách mấy lớp, lịch nội dung ra sao, thiết kế phễu kiểu gì, giữ khách bằng cách nào.

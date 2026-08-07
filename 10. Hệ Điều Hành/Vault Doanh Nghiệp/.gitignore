@@ -1,2 +1,8 @@
 .env
 .env.*
+
+# Landing page do skill sinh ra — KHÔNG commit
+output/
+node_modules/
+.next/
+.vercel/
