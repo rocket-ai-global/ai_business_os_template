@@ -2,7 +2,9 @@
 
 Claude đọc file này **trước tiên**, trước cả khi chạy bất kỳ skill nào.
 
-> Đây không phải codebase phần mềm — không có build/lint/test. Đây là vault Obsidian (Markdown + `.canvas` + `.base`). "Chạy" nghĩa là gọi skill (`/tên-skill`) để đọc/ghi note.
+> Đây không phải codebase phần mềm — không có build/lint/test. Đây là vault Obsidian (Markdown + `.canvas`; định dạng `.base` được bật nhưng vault hiện chưa có file nào). "Chạy" nghĩa là gọi skill (`/tên-skill`) để đọc/ghi note.
+>
+> Ngoại lệ duy nhất có build là `output/` — xem mục 8d.
 
 ---
 
@@ -51,10 +53,14 @@ Toàn bộ ngữ cảnh doanh nghiệp nằm ở **`00. Business Context/`**. Đ
 | `MHKD/Phân Khúc Khách Hàng/PK*.md` | Chi tiết từng nhóm khách | Xác định viết cho ai |
 | `MHKD/Giá Trị Cốt Lõi/GT*.md` | Chi tiết từng giá trị bán | Làm thông điệp |
 | `Sản Phẩm & Dịch Vụ/` | Hồ sơ từng gói: tính năng, **giá**, USP | Báo giá, viết bán hàng |
-| `Chân Dung CEO — [Tên].md` | Thương hiệu cá nhân người sáng lập | Khi thương hiệu gắn với CEO |
+| `Định Vị Thương Hiệu.md` | Định vị so với đối thủ, lý do khách chọn | Làm thông điệp, so sánh cạnh tranh, viết trang bán hàng |
+| `Đánh Giá Mô Hình Kinh Doanh — [Tên].md` | **Mâu thuẫn và rủi ro đã biết của mô hình** | Trước mọi tư vấn chiến lược — đọc để không đề xuất lại thứ đã bị bác |
 | `AI-Sale-Assistant.md` | AI được và không được tự làm gì | Trước khi tự động hoá |
+| `[Mẫu] Chân Dung CEO.md` | Thương hiệu cá nhân người sáng lập | Khi thương hiệu gắn với CEO — **hiện vẫn là bản mẫu chưa điền**, đừng đi tìm file `Chân Dung CEO — [Tên].md` |
 
 **Nếu file nào còn là bản mẫu trống:** báo cho người dùng biết đang thiếu ngữ cảnh gì và gợi ý chạy `/mo-hinh-kinh-doanh` rồi `/hoan-tat-business-context`. **Tuyệt đối không bịa** thông tin về doanh nghiệp.
+
+Doanh nghiệp của vault này là **Rocket Agent** — tên file thật đã thay `[Tên]`: `Business Model Canvas — Rocket Agent.md`, `Đánh Giá Mô Hình Kinh Doanh — Rocket Agent.md`, `MHKD/_MHKD Rocket Agent — Tổng Quan.md`. Có 3 phân khúc (`PK1`–`PK3`) và 4 giá trị cốt lõi (`GT1`–`GT4`).
 
 Khi viết content cho thương hiệu cá nhân: đọc thêm `Nhật Ký CEO/` để lấy chuyện thật và quan điểm riêng. Chỉ dùng mục có `rieng_tu: no`; ưu tiên đoạn gắn `#hat-giong-content`, `#cau-chuyen`, `#quan-diem`.
 
@@ -69,7 +75,24 @@ Hệ thống **không có con số thời gian cố định nào**. Mọi ngư�
 | Nhắc lại sau báo giá | 5% · 15% · 30% chu kỳ bán |
 | Nhịp đọc số | < 30 ngày: tuần · 30–90: hai tuần · > 90: tháng |
 
-Nếu `Hồ Sơ Mô Hình Kinh Doanh.md` chưa được điền, **hỏi người dùng chu kỳ bán trước khi đưa ra bất kỳ ngưỡng nào**. Đừng mặc định 14 ngày.
+**Luôn đọc trường `trang-thai` trong frontmatter trước khi dùng bất kỳ ngưỡng nào.** Có ba trạng thái, xử lý khác nhau:
+
+| `trang-thai` | Nghĩa | Làm gì |
+|---|---|---|
+| `da-dien` | Chủ doanh nghiệp đã xác nhận, có dữ liệu thật | Dùng ngưỡng bình thường, không cần rào trước |
+| `da-dien-tam` | **AI suy ra từ mô hình kinh doanh, chưa đo thật** | Vẫn dùng ngưỡng, nhưng **mỗi lần đưa ra phải nói rõ nó dựa trên giả định gì** |
+| chưa điền / còn bản mẫu | Không có gì để tính | **Hỏi người dùng chu kỳ bán trước khi đưa ra bất kỳ ngưỡng nào.** Đừng mặc định 14 ngày |
+
+**Hiện tại vault đang ở `da-dien-tam`** với `chu-ky-ban-ngay: 45` — con số lấy theo [[PK1 — SME Có Đội Bán Hàng & CSKH]], chưa đo trên khách thật. Bốn ngưỡng đã tính sẵn, dùng luôn khỏi tính lại:
+
+| Việc | Ngưỡng hiện hành |
+|---|---|
+| Giữ lead tối đa trước khi trả về nhóm chung | **68 ngày** |
+| Chạm lead nóng | **trong 4 giờ** (hạn cho *người* liên hệ lại; agent tự động vẫn phải trả lời ngay) |
+| Nhắc lại sau khi gửi đề xuất | **ngày 2 · ngày 7 · ngày 14** |
+| Nhịp đọc số | **hai tuần một lần** |
+
+> **Không sửa lẻ từng ngưỡng.** Thấy một ngưỡng vô lý thì xem lại `chu-ky-ban-ngay` — sửa tham số gốc, cả hệ thống tự dịch theo. Sửa lẻ là cách làm hỏng tính nhất quán. Sau 5–10 khách đầu tiên, đo lại chu kỳ bán thật rồi đổi `trang-thai` thành `da-dien`.
 
 ## 2c. Mọi chữ khách đọc được đều phải qua Brand Voice
 
@@ -95,7 +118,7 @@ Nếu `Hồ Sơ Mô Hình Kinh Doanh.md` chưa được điền, **hỏi ngườ
 | Loại kết quả | Ghi vào |
 |---|---|
 | Content đã viết/đăng | `03. Areas/Brand & Content/Content Đã Đăng/` |
-| Số liệu, báo cáo đo lường | `03. Areas/Analytics & Reporting/` (chọn đúng miền) |
+| Số liệu, báo cáo đo lường | `03. Areas/Analytics & Reporting/` — chọn đúng nhánh: `Báo Cáo Ngày/` · `Báo Cáo Tuần/` · `Báo Cáo Quý/` · `Tương Tác Mạng Xã Hội/` · `Chăm Sóc Khách Hàng/` |
 | Trạng thái deal, pipeline | `03. Areas/Sales Pipeline & CRM/` |
 | Kênh marketing đang chạy | `03. Areas/Marketing Channels/` |
 | Chăm sóc sau bán | `03. Areas/Customer Success & Retention/` |
@@ -104,10 +127,12 @@ Nếu `Hồ Sơ Mô Hình Kinh Doanh.md` chưa được điền, **hỏi ngườ
 | Biên bản gặp khách | `Meetings/` — bắt buộc link tới `People/` + `Companies/` |
 | Quyết định giá, kênh, ngân sách | `Decisions/` — cần chủ doanh nghiệp xác nhận trước |
 | Chiến dịch CÓ deadline | `02. Projects/` |
-| Nghiên cứu đối thủ, thị trường | `04. Resources/Market & Competitor Research/` |
+| Nghiên cứu thị trường, ngách | `04. Resources/Market & Competitor Research/` |
+| Hồ sơ từng đối thủ | `04. Resources/Market & Competitor Research/Đối Thủ/` — **1 file/đối thủ**, cập nhật nối thêm theo thời gian, không tạo file mới mỗi lần |
 | Chứng thực, review, case study | `04. Resources/Feedback & Chứng Thực/` |
 | Nhật ký cá nhân CEO | `Nhật Ký CEO/` |
 | Nhật ký công việc hằng ngày | `Daily/` |
+| Mục lục sống xuyên thư mục | `MOC/` — hiện có `MOC Tổng — Bản Đồ Vault.md`. Mục lục *của riêng một thư mục* thì đặt `_MOC [Tên].md` ngay trong thư mục đó |
 | **Mã nguồn landing page, offer.html, báo cáo ngách** | `output/<slug>/` — **mã, không phải note.** Xem mục 8 |
 | Tài liệu kỹ thuật landing page & thanh toán | `04. Resources/Landing Page & Thanh Toán/` |
 | Việc đã đóng | `05. Archive/` — chuyển vào, **không xoá** |
@@ -163,12 +188,32 @@ Sau khi nhập nhóm skill landing page, có vài cặp trùng vai. Chọn theo 
 |---|---|---|
 | Nghiên cứu ngách để **quyết định có làm sản phẩm không** | `/nghien-cuu-thi-truong` (bản Việt, có điểm ngách 100 và khuyến nghị làm/không làm) | `/market-research` |
 | Nghiên cứu ngách để **lấy đầu vào cho pipeline landing page** | `/market-research` (sinh `output/<slug>/01-niche-research.html` mà các skill sau đọc được) | `/nghien-cuu-thi-truong` |
-| Đóng gói offer để **bán trên landing page** | `/biz-offer-alex-hormozi` (sinh `offer.json` — bắt buộc cho `/ui-ux-pro-max`) | `/thiet-ke-offer` |
-| Đóng gói offer để **báo giá, bán qua tư vấn** | `/thiet-ke-offer` | `/biz-offer-alex-hormozi` |
+| **Đóng gói offer — mọi trường hợp** | `/biz-offer-alex-hormozi` (mặc định, xem ghi chú dưới bảng) | `/thiet-ke-offer` |
 | Dựng trang bán hàng **chạy được, có thanh toán** | `/ui-ux-pro-max` | `/landing-page-copy`, `/sales-page` |
 | Viết copy cho trang **người khác sẽ dựng** (hoặc trang trên Ladipage/Wix) | `/landing-page-copy` hoặc `/sales-page` | `/ui-ux-pro-max` |
 
+> **Tạo offer thì mặc định dùng `/biz-offer-alex-hormozi`** — kể cả khi offer để báo giá hay bán qua tư vấn chứ không gắn với landing page. Đây là skill được đầu tư kỹ nhất trong hai skill: 9 phase có cổng xác nhận, rubric chấm Value Equation, ngân hàng bonus theo 5 ngách, 4 mẫu cam kết bảo đảm có sẵn câu chữ tiếng Việt. `/thiet-ke-offer` chỉ dùng khi người dùng gọi đích danh, hoặc khi chỉ cần chẩn đoán nhanh một offer đang có mà không cần đóng gói lại từ đầu.
+>
+> **Bù lại điểm yếu của nó:** `/biz-offer-alex-hormozi` không tự đọc và không tự ghi vault. Khi chạy, phải tự làm hai việc mà bản thân skill quên: (1) đọc trước `MHKD/Giá Trị Cốt Lõi/GT*.md` + `Sản Phẩm & Dịch Vụ/` (lấy giá đang bán, đừng bịa) + `Brand Voice — Giọng Thương Hiệu.md`; (2) chạy xong thì ghi offer đã chốt vào `00. Business Context/Sản Phẩm & Dịch Vụ/[Tên gói].md` và ghi quyết định giá vào `Decisions/` sau khi chủ doanh nghiệp xác nhận. Xem mục 8b.
+
 **Hai skill đã ngừng dùng:** `/biz-sales-page-layout` và `/biz-sales-page-copy` (deprecated 2026-05-14). **Không kích hoạt chúng bằng từ khoá cũ** như "tạo sales page", "tạo landing page bán hàng", "viết copy sales page" — route sang `/ui-ux-pro-max`. Chỉ dùng khi người dùng gọi đích danh tên skill, hoặc khi cần một bản wireframe markdown để duyệt trước khi viết code.
+
+> Hai skill này vẫn nằm trong `.claude/skills/` nên vẫn ăn ngữ cảnh dù không dùng. Nếu muốn kéo con số 111 xuống, đây là hai ứng viên chuyển đi đầu tiên.
+
+### 6c. Có HAI cây skill — sửa một cây phải đồng bộ cây kia
+
+| Thư mục | Số skill | Ai đọc |
+|---|---|---|
+| `.claude/skills/` | **111** = 97 tư vấn + 14 landing page | Claude Code |
+| `.codex/skills/` | **97** — đúng nhóm tư vấn, **không có** 14 skill landing page | OpenAI Codex |
+
+`.codex/skills/` là bản sao nhóm tư vấn cho một agent khác. **Sửa nội dung một skill trong `.claude/skills/` mà quên chép sang `.codex/skills/` sẽ khiến hai agent hành xử khác nhau trên cùng vault** — và không có gì cảnh báo. Khi sửa một skill thuộc nhóm 97:
+
+1. Sửa ở `.claude/skills/<tên>/`.
+2. Kiểm tra `.codex/skills/<tên>/` có tồn tại không — nếu có, chép sang.
+3. Báo người dùng đã đồng bộ hai chỗ.
+
+Nhóm 14 skill landing page **chỉ có ở `.claude/`** — không cần chép sang `.codex/`.
 
 ## 7. Nếu skill yêu cầu file không tồn tại
 
@@ -272,6 +317,15 @@ npm run build    # cổng kiểm tra duy nhất — không có test, không có 
 | **SMTP** | Gửi email tự động (Gmail, Resend, SendGrid, Brevo…) | Người dùng chọn nhà cung cấp ở bước `/biz-email-setup` |
 
 > Kết nối Supabase hiện đang ở **cấp phiên làm việc** (connector claude.ai), không phải `.mcp.json` cấp dự án. Nếu cần cố định vào một dự án Supabase riêng, tạo `.mcp.json` ở gốc vault và ghi rõ project ref.
+
+**Hai nơi chứa khoá, đừng lẫn:**
+
+| File | Dùng cho | Ví dụ biến |
+|---|---|---|
+| `.env` ở **gốc vault** | Skill nghiên cứu chạy trong vault | `APIFY_TOKEN`, `FIRECRAWL_API_KEY` |
+| `.env.local` trong `output/<slug>/landing-page/` | Website Next.js | `SUPABASE_*`, `OPENROUTER_API_KEY`, `SMTP_*` |
+
+Cả hai đều đã nằm trong `.gitignore` (`.env`, `.env.*`, `output/`). Không commit, không dán khoá vào note.
 
 ### 8f. Tài liệu kỹ thuật
 

@@ -1,11 +1,10 @@
 {
-  "attachmentFolderPath": "5. Toolbox/Attachments",
+  "attachmentFolderPath": "04. Resources/Attachments",
   "newFileLocation": "folder",
-  "newFileFolderPath": "1. Raw",
+  "newFileFolderPath": "01. Inbox",
   "alwaysUpdateLinks": true,
   "readableLineLength": false,
   "userIgnoreFilters": [
-    "ai-nexus-landing/",
     "output/"
   ],
   "showUnsupportedFiles": true

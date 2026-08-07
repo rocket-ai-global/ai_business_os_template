@@ -19,7 +19,7 @@ Thứ tự này lấy từ [[PK1 — SME Có Đội Bán Hàng & CSKH]] mục 9 
 | 2 | **Hội thảo cùng hiệp hội DN, VCCI, Sở KH&CN** | ☐ chưa chạy | |
 | 3 | **Nội dung founder — Facebook cá nhân + LinkedIn** | ☐ chưa chạy | |
 | 4 | Hội nhóm chủ doanh nghiệp (Facebook, Zalo) | ☐ chưa chạy | |
-| 5 | Landing page + website | ☐ chưa có | |
+| 5 | Landing page + website | ◐ đã dựng, chưa lên sóng | [[Landing Page — Buổi Soi Quy Trình 45 Phút]] |
 | 6 | TikTok / YouTube Shorts (cho PK2) | ☐ chưa chạy | |
 | 7 | SEO bài hướng dẫn (cho PK2) | ☐ chưa chạy | |
 | — | **Quảng cáo trả phí** | 🔒 **chưa bật** | |
